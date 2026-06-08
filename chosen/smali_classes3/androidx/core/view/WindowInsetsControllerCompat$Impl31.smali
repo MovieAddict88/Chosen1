@@ -1,0 +1,35 @@
+.class abstract Landroidx/core/view/WindowInsetsControllerCompat$Impl31;
+.super Landroidx/core/view/WindowInsetsControllerCompat$Impl30;
+.source "r8-map-id-e6bcb650e1bd1dc05160018f3ce92c3a7234f937c72d7a0743e1df5e960f333c"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/core/view/WindowInsetsControllerCompat;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = "Impl31"
+.end annotation
+
+
+# virtual methods
+.method public final d()V
+    .locals 2
+
+    .line 1
+    const/4 v0, 0x2
+
+    .line 2
+    iget-object v1, p0, Landroidx/core/view/WindowInsetsControllerCompat$Impl30;->a:Landroid/view/WindowInsetsController;
+
+    .line 3
+    .line 4
+    invoke-interface {v1, v0}, Landroid/view/WindowInsetsController;->setSystemBarsBehavior(I)V
+
+    .line 5
+    .line 6
+    .line 7
+    return-void
+.end method

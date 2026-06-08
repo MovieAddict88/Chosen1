@@ -1,0 +1,61 @@
+
+.bmpui-ui-uicontainer .bmpui-ui-controlbar {
+    padding-bottom: max(1em, env(safe-area-inset-bottom)) !important;
+    padding-left:  max(1em, env(safe-area-inset-left))  !important;
+    padding-right: max(1em, env(safe-area-inset-right)) !important;
+}
+.bmpui-ui-uicontainer .bmpui-ui-titlebar {
+    padding-top:    max(1em, env(safe-area-inset-top))     !important;
+    padding-left:   max(1em, env(safe-area-inset-left))    !important;
+    padding-right:  max(1em, env(safe-area-inset-right))   !important;
+}
+/* Video scaling */
+
+/* Hidden by default */
+.custom-scale-button {
+    display: none !important;
+}
+
+/* Show ONLY in fullscreen */
+.bmpui-ui-uicontainer.bmpui-fullscreen .custom-scale-button {
+    display: inline-flex !important;
+}
+
+.bmpui-container video {
+    object-fit: contain;
+}
+
+.bmpui-container.video-fill video {
+    object-fit: cover;
+}
+
+/* Custom scale button */
+.custom-scale-button {
+    width: 40px;
+    height: 40px;
+}
+
+.custom-scale-button .bmpui-ui-icon {
+    background-image: url("file:///android_asset/ic_aspect_ratio.svg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.bmpui-ui-controlbar {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* Hide specific elements */
+.bmpui-ui-seekbar,
+.bmpui-ui-time-label,
+.bmpui-ui-fullscreen-toggle-button,
+.bmpui-ui-casttogglebutton,
+.bmpui-ui-volume-toggle-button {
+    display: none !important;
+}
+
+.bmpui-ui-touch-control-overlay{
+    pointer-events: none !important;
+}

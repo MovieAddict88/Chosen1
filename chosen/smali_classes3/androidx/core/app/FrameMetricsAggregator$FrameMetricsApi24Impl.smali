@@ -1,0 +1,372 @@
+.class Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;
+.super Landroidx/core/app/FrameMetricsAggregator$FrameMetricsBaseImpl;
+.source "r8-map-id-e6bcb650e1bd1dc05160018f3ce92c3a7234f937c72d7a0743e1df5e960f333c"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/core/app/FrameMetricsAggregator;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = "FrameMetricsApi24Impl"
+.end annotation
+
+
+# static fields
+.field public static e:Landroid/os/HandlerThread;
+
+.field public static f:Landroid/os/Handler;
+
+
+# instance fields
+.field public final a:I
+
+.field public b:[Landroid/util/SparseIntArray;
+
+.field public final c:Ljava/util/ArrayList;
+
+.field public final d:Landroid/view/Window$OnFrameMetricsAvailableListener;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 1
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    const/16 v0, 0x9
+
+    .line 5
+    .line 6
+    new-array v0, v0, [Landroid/util/SparseIntArray;
+
+    .line 7
+    .line 8
+    iput-object v0, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->b:[Landroid/util/SparseIntArray;
+
+    .line 9
+    .line 10
+    new-instance v0, Ljava/util/ArrayList;
+
+    .line 11
+    .line 12
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    .line 13
+    .line 14
+    .line 15
+    iput-object v0, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->c:Ljava/util/ArrayList;
+
+    .line 16
+    .line 17
+    new-instance v0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;
+
+    .line 18
+    .line 19
+    invoke-direct {v0, p0}, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl$1;-><init>(Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;)V
+
+    .line 20
+    .line 21
+    .line 22
+    iput-object v0, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->d:Landroid/view/Window$OnFrameMetricsAvailableListener;
+
+    .line 23
+    .line 24
+    const/4 v0, 0x1
+
+    .line 25
+    iput v0, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->a:I
+
+    .line 26
+    .line 27
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(Landroid/app/Activity;)V
+    .locals 4
+
+    .line 1
+    sget-object v0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->e:Landroid/os/HandlerThread;
+
+    .line 2
+    .line 3
+    if-nez v0, :cond_0
+
+    .line 4
+    .line 5
+    new-instance v0, Landroid/os/HandlerThread;
+
+    .line 6
+    .line 7
+    const-string v1, "FrameMetricsAggregator"
+
+    .line 8
+    .line 9
+    invoke-direct {v0, v1}, Landroid/os/HandlerThread;-><init>(Ljava/lang/String;)V
+
+    .line 10
+    .line 11
+    .line 12
+    sput-object v0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->e:Landroid/os/HandlerThread;
+
+    .line 13
+    .line 14
+    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
+
+    .line 15
+    .line 16
+    .line 17
+    new-instance v0, Landroid/os/Handler;
+
+    .line 18
+    .line 19
+    sget-object v1, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->e:Landroid/os/HandlerThread;
+
+    .line 20
+    .line 21
+    invoke-virtual {v1}, Landroid/os/HandlerThread;->getLooper()Landroid/os/Looper;
+
+    .line 22
+    .line 23
+    .line 24
+    move-result-object v1
+
+    .line 25
+    invoke-direct {v0, v1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+
+    .line 26
+    .line 27
+    .line 28
+    sput-object v0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->f:Landroid/os/Handler;
+
+    .line 29
+    .line 30
+    :cond_0
+    const/4 v0, 0x0
+
+    .line 31
+    :goto_0
+    const/16 v1, 0x8
+
+    .line 32
+    .line 33
+    if-gt v0, v1, :cond_2
+
+    .line 34
+    .line 35
+    iget-object v1, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->b:[Landroid/util/SparseIntArray;
+
+    .line 36
+    .line 37
+    aget-object v2, v1, v0
+
+    .line 38
+    .line 39
+    if-nez v2, :cond_1
+
+    .line 40
+    .line 41
+    iget v2, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->a:I
+
+    .line 42
+    .line 43
+    const/4 v3, 0x1
+
+    .line 44
+    shl-int/2addr v3, v0
+
+    .line 45
+    and-int/2addr v2, v3
+
+    .line 46
+    if-eqz v2, :cond_1
+
+    .line 47
+    .line 48
+    new-instance v2, Landroid/util/SparseIntArray;
+
+    .line 49
+    .line 50
+    invoke-direct {v2}, Landroid/util/SparseIntArray;-><init>()V
+
+    .line 51
+    .line 52
+    .line 53
+    aput-object v2, v1, v0
+
+    .line 54
+    .line 55
+    :cond_1
+    add-int/lit8 v0, v0, 0x1
+
+    .line 56
+    .line 57
+    goto :goto_0
+
+    .line 58
+    :cond_2
+    invoke-virtual {p1}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+
+    .line 59
+    .line 60
+    .line 61
+    move-result-object v0
+
+    .line 62
+    iget-object v1, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->d:Landroid/view/Window$OnFrameMetricsAvailableListener;
+
+    .line 63
+    .line 64
+    sget-object v2, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->f:Landroid/os/Handler;
+
+    .line 65
+    .line 66
+    invoke-virtual {v0, v1, v2}, Landroid/view/Window;->addOnFrameMetricsAvailableListener(Landroid/view/Window$OnFrameMetricsAvailableListener;Landroid/os/Handler;)V
+
+    .line 67
+    .line 68
+    .line 69
+    new-instance v0, Ljava/lang/ref/WeakReference;
+
+    .line 70
+    .line 71
+    invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+
+    .line 72
+    .line 73
+    .line 74
+    iget-object p1, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->c:Ljava/util/ArrayList;
+
+    .line 75
+    .line 76
+    invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    .line 77
+    .line 78
+    .line 79
+    return-void
+.end method
+
+.method public final b()[Landroid/util/SparseIntArray;
+    .locals 1
+
+    .line 1
+    iget-object v0, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->b:[Landroid/util/SparseIntArray;
+
+    .line 2
+    .line 3
+    return-object v0
+.end method
+
+.method public final c(Landroid/app/Activity;)[Landroid/util/SparseIntArray;
+    .locals 5
+
+    .line 1
+    iget-object v0, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->c:Ljava/util/ArrayList;
+
+    .line 2
+    .line 3
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+
+    .line 4
+    .line 5
+    .line 6
+    move-result v1
+
+    .line 7
+    const/4 v2, 0x0
+
+    .line 8
+    :cond_0
+    if-ge v2, v1, :cond_1
+
+    .line 9
+    .line 10
+    invoke-virtual {v0, v2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    .line 11
+    .line 12
+    .line 13
+    move-result-object v3
+
+    .line 14
+    add-int/lit8 v2, v2, 0x1
+
+    .line 15
+    .line 16
+    check-cast v3, Ljava/lang/ref/WeakReference;
+
+    .line 17
+    .line 18
+    invoke-virtual {v3}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
+
+    .line 19
+    .line 20
+    .line 21
+    move-result-object v4
+
+    .line 22
+    if-ne v4, p1, :cond_0
+
+    .line 23
+    .line 24
+    invoke-virtual {v0, v3}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
+
+    .line 25
+    .line 26
+    .line 27
+    :cond_1
+    invoke-virtual {p1}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+
+    .line 28
+    .line 29
+    .line 30
+    move-result-object p1
+
+    .line 31
+    iget-object v0, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->d:Landroid/view/Window$OnFrameMetricsAvailableListener;
+
+    .line 32
+    .line 33
+    invoke-virtual {p1, v0}, Landroid/view/Window;->removeOnFrameMetricsAvailableListener(Landroid/view/Window$OnFrameMetricsAvailableListener;)V
+
+    .line 34
+    .line 35
+    .line 36
+    iget-object p1, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->b:[Landroid/util/SparseIntArray;
+
+    .line 37
+    .line 38
+    return-object p1
+.end method
+
+.method public final d()[Landroid/util/SparseIntArray;
+    .locals 2
+
+    .line 1
+    iget-object v0, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->b:[Landroid/util/SparseIntArray;
+
+    .line 2
+    .line 3
+    const/16 v1, 0x9
+
+    .line 4
+    .line 5
+    new-array v1, v1, [Landroid/util/SparseIntArray;
+
+    .line 6
+    .line 7
+    iput-object v1, p0, Landroidx/core/app/FrameMetricsAggregator$FrameMetricsApi24Impl;->b:[Landroid/util/SparseIntArray;
+
+    .line 8
+    .line 9
+    return-object v0
+.end method

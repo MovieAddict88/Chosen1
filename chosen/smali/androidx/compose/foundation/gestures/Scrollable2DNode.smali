@@ -1,0 +1,997 @@
+.class public final Landroidx/compose/foundation/gestures/Scrollable2DNode;
+.super Landroidx/compose/foundation/gestures/DragGestureNode;
+.source "r8-map-id-e6bcb650e1bd1dc05160018f3ce92c3a7234f937c72d7a0743e1df5e960f333c"
+
+# interfaces
+.implements Landroidx/compose/ui/node/SemanticsModifierNode;
+
+
+# annotations
+.annotation build Landroidx/compose/runtime/internal/StabilityInferred;
+    parameters = 0x0
+.end annotation
+
+
+# static fields
+.field public static final $stable:I = 0x8
+
+
+# instance fields
+.field private final defaultFlingBehavior:Landroidx/compose/foundation/gestures/DefaultFlingBehavior;
+
+.field private flingBehavior:Landroidx/compose/foundation/gestures/FlingBehavior;
+
+.field private final nestedScrollConnection:Landroidx/compose/foundation/gestures/ScrollableNestedScrollConnection;
+
+.field private final nestedScrollDispatcher:Landroidx/compose/ui/input/nestedscroll/NestedScrollDispatcher;
+
+.field private overscrollEffect:Landroidx/compose/foundation/OverscrollEffect;
+
+.field private scrollByAction:Lkotlin/jvm/functions/Function2;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lkotlin/jvm/functions/Function2<",
+            "-",
+            "Ljava/lang/Float;",
+            "-",
+            "Ljava/lang/Float;",
+            "Ljava/lang/Boolean;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private scrollByOffsetAction:Lkotlin/jvm/functions/Function2;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lkotlin/jvm/functions/Function2<",
+            "-",
+            "Landroidx/compose/ui/geometry/Offset;",
+            "-",
+            "Lkotlin/coroutines/Continuation<",
+            "-",
+            "Landroidx/compose/ui/geometry/Offset;",
+            ">;+",
+            "Ljava/lang/Object;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private final scrollableContainerNode:Landroidx/compose/foundation/gestures/ScrollableContainerNode;
+
+.field private final scrollingLogic:Landroidx/compose/foundation/gestures/ScrollingLogic2D;
+
+.field private final shouldAutoInvalidate:Z
+
+
+# direct methods
+.method public constructor <init>(Landroidx/compose/foundation/gestures/Scrollable2DState;Landroidx/compose/foundation/OverscrollEffect;Landroidx/compose/foundation/gestures/FlingBehavior;ZLandroidx/compose/foundation/interaction/MutableInteractionSource;)V
+    .locals 8
+
+    .line 1
+    invoke-static {}, Landroidx/compose/foundation/gestures/ScrollableKt;->getCanDragCalculation()Lkotlin/jvm/functions/Function1;
+
+    .line 2
+    .line 3
+    .line 4
+    move-result-object v0
+
+    .line 5
+    const/4 v1, 0x0
+
+    .line 6
+    invoke-direct {p0, v0, p4, p5, v1}, Landroidx/compose/foundation/gestures/DragGestureNode;-><init>(Lkotlin/jvm/functions/Function1;ZLandroidx/compose/foundation/interaction/MutableInteractionSource;Landroidx/compose/foundation/gestures/Orientation;)V
+
+    .line 7
+    .line 8
+    .line 9
+    iput-object p2, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->overscrollEffect:Landroidx/compose/foundation/OverscrollEffect;
+
+    .line 10
+    .line 11
+    iput-object p3, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->flingBehavior:Landroidx/compose/foundation/gestures/FlingBehavior;
+
+    .line 12
+    .line 13
+    new-instance v6, Landroidx/compose/ui/input/nestedscroll/NestedScrollDispatcher;
+
+    .line 14
+    .line 15
+    invoke-direct {v6}, Landroidx/compose/ui/input/nestedscroll/NestedScrollDispatcher;-><init>()V
+
+    .line 16
+    .line 17
+    .line 18
+    iput-object v6, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->nestedScrollDispatcher:Landroidx/compose/ui/input/nestedscroll/NestedScrollDispatcher;
+
+    .line 19
+    .line 20
+    new-instance p2, Landroidx/compose/foundation/gestures/ScrollableContainerNode;
+
+    .line 21
+    .line 22
+    invoke-direct {p2, p4}, Landroidx/compose/foundation/gestures/ScrollableContainerNode;-><init>(Z)V
+
+    .line 23
+    .line 24
+    .line 25
+    invoke-virtual {p0, p2}, Landroidx/compose/ui/node/DelegatingNode;->delegate(Landroidx/compose/ui/node/DelegatableNode;)Landroidx/compose/ui/node/DelegatableNode;
+
+    .line 26
+    .line 27
+    .line 28
+    move-result-object p2
+
+    .line 29
+    check-cast p2, Landroidx/compose/foundation/gestures/ScrollableContainerNode;
+
+    .line 30
+    .line 31
+    iput-object p2, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->scrollableContainerNode:Landroidx/compose/foundation/gestures/ScrollableContainerNode;
+
+    .line 32
+    .line 33
+    new-instance p2, Landroidx/compose/foundation/gestures/DefaultFlingBehavior;
+
+    .line 34
+    .line 35
+    invoke-static {}, Landroidx/compose/foundation/gestures/ScrollableKt;->getUnityDensity()Landroidx/compose/ui/unit/Density;
+
+    .line 36
+    .line 37
+    .line 38
+    move-result-object p3
+
+    .line 39
+    new-instance p5, Landroidx/compose/animation/SplineBasedFloatDecayAnimationSpec;
+
+    .line 40
+    .line 41
+    invoke-direct {p5, p3}, Landroidx/compose/animation/SplineBasedFloatDecayAnimationSpec;-><init>(Landroidx/compose/ui/unit/Density;)V
+
+    .line 42
+    .line 43
+    .line 44
+    invoke-static {p5}, Landroidx/compose/animation/core/DecayAnimationSpecKt;->c(Landroidx/compose/animation/core/FloatDecayAnimationSpec;)Landroidx/compose/animation/core/DecayAnimationSpec;
+
+    .line 45
+    .line 46
+    .line 47
+    move-result-object p3
+
+    .line 48
+    const/4 p5, 0x2
+
+    .line 49
+    invoke-direct {p2, p3, v1, p5, v1}, Landroidx/compose/foundation/gestures/DefaultFlingBehavior;-><init>(Landroidx/compose/animation/core/DecayAnimationSpec;Landroidx/compose/ui/MotionDurationScale;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    .line 50
+    .line 51
+    .line 52
+    iput-object p2, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->defaultFlingBehavior:Landroidx/compose/foundation/gestures/DefaultFlingBehavior;
+
+    .line 53
+    .line 54
+    new-instance v2, Landroidx/compose/foundation/gestures/ScrollingLogic2D;
+
+    .line 55
+    .line 56
+    iget-object v4, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->overscrollEffect:Landroidx/compose/foundation/OverscrollEffect;
+
+    .line 57
+    .line 58
+    iget-object p3, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->flingBehavior:Landroidx/compose/foundation/gestures/FlingBehavior;
+
+    .line 59
+    .line 60
+    if-nez p3, :cond_0
+
+    .line 61
+    .line 62
+    move-object v5, p2
+
+    .line 63
+    goto :goto_0
+
+    .line 64
+    :cond_0
+    move-object v5, p3
+
+    .line 65
+    :goto_0
+    new-instance v7, Landroidx/compose/foundation/gestures/b;
+
+    .line 66
+    .line 67
+    const/4 p2, 0x2
+
+    .line 68
+    invoke-direct {v7, p0, p2}, Landroidx/compose/foundation/gestures/b;-><init>(Ljava/lang/Object;I)V
+
+    .line 69
+    .line 70
+    .line 71
+    move-object v3, p1
+
+    .line 72
+    invoke-direct/range {v2 .. v7}, Landroidx/compose/foundation/gestures/ScrollingLogic2D;-><init>(Landroidx/compose/foundation/gestures/Scrollable2DState;Landroidx/compose/foundation/OverscrollEffect;Landroidx/compose/foundation/gestures/FlingBehavior;Landroidx/compose/ui/input/nestedscroll/NestedScrollDispatcher;Lkotlin/jvm/functions/Function0;)V
+
+    .line 73
+    .line 74
+    .line 75
+    iput-object v2, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->scrollingLogic:Landroidx/compose/foundation/gestures/ScrollingLogic2D;
+
+    .line 76
+    .line 77
+    new-instance p1, Landroidx/compose/foundation/gestures/ScrollableNestedScrollConnection;
+
+    .line 78
+    .line 79
+    invoke-direct {p1, v2, p4}, Landroidx/compose/foundation/gestures/ScrollableNestedScrollConnection;-><init>(Landroidx/compose/foundation/gestures/ScrollLogic;Z)V
+
+    .line 80
+    .line 81
+    .line 82
+    iput-object p1, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->nestedScrollConnection:Landroidx/compose/foundation/gestures/ScrollableNestedScrollConnection;
+
+    .line 83
+    .line 84
+    invoke-static {p1, v6}, Landroidx/compose/ui/input/nestedscroll/NestedScrollNodeKt;->nestedScrollModifierNode(Landroidx/compose/ui/input/nestedscroll/NestedScrollConnection;Landroidx/compose/ui/input/nestedscroll/NestedScrollDispatcher;)Landroidx/compose/ui/node/DelegatableNode;
+
+    .line 85
+    .line 86
+    .line 87
+    move-result-object p1
+
+    .line 88
+    invoke-virtual {p0, p1}, Landroidx/compose/ui/node/DelegatingNode;->delegate(Landroidx/compose/ui/node/DelegatableNode;)Landroidx/compose/ui/node/DelegatableNode;
+
+    .line 89
+    .line 90
+    .line 91
+    return-void
+.end method
+
+.method public static final synthetic access$getScrollingLogic$p(Landroidx/compose/foundation/gestures/Scrollable2DNode;)Landroidx/compose/foundation/gestures/ScrollingLogic2D;
+    .locals 0
+
+    .line 1
+    iget-object p0, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->scrollingLogic:Landroidx/compose/foundation/gestures/ScrollingLogic2D;
+
+    .line 2
+    .line 3
+    return-object p0
+.end method
+
+.method public static synthetic b(Landroidx/compose/foundation/gestures/Scrollable2DNode;)Z
+    .locals 0
+
+    .line 1
+    invoke-static {p0}, Landroidx/compose/foundation/gestures/Scrollable2DNode;->scrollingLogic$lambda$0(Landroidx/compose/foundation/gestures/Scrollable2DNode;)Z
+
+    .line 2
+    .line 3
+    .line 4
+    move-result p0
+
+    .line 5
+    return p0
+.end method
+
+.method public static synthetic c(Landroidx/compose/foundation/gestures/Scrollable2DNode;FF)Z
+    .locals 0
+
+    .line 1
+    invoke-static {p0, p1, p2}, Landroidx/compose/foundation/gestures/Scrollable2DNode;->setScrollSemanticsActions$lambda$0(Landroidx/compose/foundation/gestures/Scrollable2DNode;FF)Z
+
+    .line 2
+    .line 3
+    .line 4
+    move-result p0
+
+    .line 5
+    return p0
+.end method
+
+.method private final clearScrollSemanticsActions()V
+    .locals 1
+
+    .line 1
+    const/4 v0, 0x0
+
+    .line 2
+    iput-object v0, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->scrollByAction:Lkotlin/jvm/functions/Function2;
+
+    .line 3
+    .line 4
+    iput-object v0, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->scrollByOffsetAction:Lkotlin/jvm/functions/Function2;
+
+    .line 5
+    .line 6
+    return-void
+.end method
+
+.method private static final scrollingLogic$lambda$0(Landroidx/compose/foundation/gestures/Scrollable2DNode;)Z
+    .locals 0
+
+    .line 1
+    invoke-virtual {p0}, Landroidx/compose/ui/Modifier$Node;->isAttached()Z
+
+    .line 2
+    .line 3
+    .line 4
+    move-result p0
+
+    .line 5
+    return p0
+.end method
+
+.method private final setScrollSemanticsActions()V
+    .locals 2
+
+    .line 1
+    new-instance v0, Landroidx/compose/foundation/gestures/b0;
+
+    .line 2
+    .line 3
+    const/4 v1, 0x0
+
+    .line 4
+    invoke-direct {v0, p0, v1}, Landroidx/compose/foundation/gestures/b0;-><init>(Landroidx/compose/foundation/gestures/DragGestureNode;I)V
+
+    .line 5
+    .line 6
+    .line 7
+    iput-object v0, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->scrollByAction:Lkotlin/jvm/functions/Function2;
+
+    .line 8
+    .line 9
+    new-instance v0, Landroidx/compose/foundation/gestures/Scrollable2DNode$setScrollSemanticsActions$2;
+
+    .line 10
+    .line 11
+    const/4 v1, 0x0
+
+    .line 12
+    invoke-direct {v0, p0, v1}, Landroidx/compose/foundation/gestures/Scrollable2DNode$setScrollSemanticsActions$2;-><init>(Landroidx/compose/foundation/gestures/Scrollable2DNode;Lkotlin/coroutines/Continuation;)V
+
+    .line 13
+    .line 14
+    .line 15
+    iput-object v0, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->scrollByOffsetAction:Lkotlin/jvm/functions/Function2;
+
+    .line 16
+    .line 17
+    return-void
+.end method
+
+.method private static final setScrollSemanticsActions$lambda$0(Landroidx/compose/foundation/gestures/Scrollable2DNode;FF)Z
+    .locals 3
+
+    .line 1
+    invoke-virtual {p0}, Landroidx/compose/ui/Modifier$Node;->getCoroutineScope()Lkotlinx/coroutines/CoroutineScope;
+
+    .line 2
+    .line 3
+    .line 4
+    move-result-object v0
+
+    .line 5
+    new-instance v1, Landroidx/compose/foundation/gestures/Scrollable2DNode$setScrollSemanticsActions$1$1;
+
+    .line 6
+    .line 7
+    const/4 v2, 0x0
+
+    .line 8
+    invoke-direct {v1, p0, p1, p2, v2}, Landroidx/compose/foundation/gestures/Scrollable2DNode$setScrollSemanticsActions$1$1;-><init>(Landroidx/compose/foundation/gestures/Scrollable2DNode;FFLkotlin/coroutines/Continuation;)V
+
+    .line 9
+    .line 10
+    .line 11
+    const/4 p0, 0x3
+
+    .line 12
+    invoke-static {v0, v2, v2, v1, p0}, Lkotlinx/coroutines/BuildersKt;->c(Lkotlinx/coroutines/CoroutineScope;Lkotlin/coroutines/CoroutineContext;Lkotlinx/coroutines/CoroutineStart;Lkotlin/jvm/functions/Function2;I)Lkotlinx/coroutines/Job;
+
+    .line 13
+    .line 14
+    .line 15
+    const/4 p0, 0x1
+
+    .line 16
+    return p0
+.end method
+
+.method private final updateDefaultFlingBehavior()V
+    .locals 2
+
+    .line 1
+    invoke-virtual {p0}, Landroidx/compose/ui/Modifier$Node;->isAttached()Z
+
+    .line 2
+    .line 3
+    .line 4
+    move-result v0
+
+    .line 5
+    if-nez v0, :cond_0
+
+    .line 6
+    .line 7
+    return-void
+
+    .line 8
+    :cond_0
+    invoke-static {p0}, Landroidx/compose/ui/node/DelegatableNodeKt;->requireDensity(Landroidx/compose/ui/node/DelegatableNode;)Landroidx/compose/ui/unit/Density;
+
+    .line 9
+    .line 10
+    .line 11
+    move-result-object v0
+
+    .line 12
+    iget-object v1, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->defaultFlingBehavior:Landroidx/compose/foundation/gestures/DefaultFlingBehavior;
+
+    .line 13
+    .line 14
+    invoke-virtual {v1, v0}, Landroidx/compose/foundation/gestures/DefaultFlingBehavior;->updateDensity(Landroidx/compose/ui/unit/Density;)V
+
+    .line 15
+    .line 16
+    .line 17
+    return-void
+.end method
+
+
+# virtual methods
+.method public applySemantics(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;)V
+    .locals 3
+
+    .line 1
+    invoke-virtual {p0}, Landroidx/compose/foundation/gestures/DragGestureNode;->getEnabled()Z
+
+    .line 2
+    .line 3
+    .line 4
+    move-result v0
+
+    .line 5
+    if-eqz v0, :cond_1
+
+    .line 6
+    .line 7
+    iget-object v0, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->scrollByAction:Lkotlin/jvm/functions/Function2;
+
+    .line 8
+    .line 9
+    if-eqz v0, :cond_0
+
+    .line 10
+    .line 11
+    iget-object v0, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->scrollByOffsetAction:Lkotlin/jvm/functions/Function2;
+
+    .line 12
+    .line 13
+    if-nez v0, :cond_1
+
+    .line 14
+    .line 15
+    :cond_0
+    invoke-direct {p0}, Landroidx/compose/foundation/gestures/Scrollable2DNode;->setScrollSemanticsActions()V
+
+    .line 16
+    .line 17
+    .line 18
+    :cond_1
+    iget-object v0, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->scrollByAction:Lkotlin/jvm/functions/Function2;
+
+    .line 19
+    .line 20
+    if-eqz v0, :cond_2
+
+    .line 21
+    .line 22
+    const/4 v1, 0x1
+
+    .line 23
+    const/4 v2, 0x0
+
+    .line 24
+    invoke-static {p1, v2, v0, v1, v2}, Landroidx/compose/ui/semantics/SemanticsPropertiesKt;->scrollBy$default(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;Ljava/lang/String;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+
+    .line 25
+    .line 26
+    .line 27
+    :cond_2
+    iget-object v0, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->scrollByOffsetAction:Lkotlin/jvm/functions/Function2;
+
+    .line 28
+    .line 29
+    if-eqz v0, :cond_3
+
+    .line 30
+    .line 31
+    invoke-static {p1, v0}, Landroidx/compose/ui/semantics/SemanticsPropertiesKt;->scrollByOffset(Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;Lkotlin/jvm/functions/Function2;)V
+
+    .line 32
+    .line 33
+    .line 34
+    :cond_3
+    return-void
+.end method
+
+.method public drag(Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+    .locals 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lkotlin/jvm/functions/Function2<",
+            "-",
+            "Lkotlin/jvm/functions/Function1<",
+            "-",
+            "Landroidx/compose/foundation/gestures/DragEvent$DragDelta;",
+            "Lkotlin/Unit;",
+            ">;-",
+            "Lkotlin/coroutines/Continuation<",
+            "-",
+            "Lkotlin/Unit;",
+            ">;+",
+            "Ljava/lang/Object;",
+            ">;",
+            "Lkotlin/coroutines/Continuation<",
+            "-",
+            "Lkotlin/Unit;",
+            ">;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .line 1
+    iget-object v0, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->scrollingLogic:Landroidx/compose/foundation/gestures/ScrollingLogic2D;
+
+    .line 2
+    .line 3
+    sget-object v1, Landroidx/compose/foundation/MutatePriority;->UserInput:Landroidx/compose/foundation/MutatePriority;
+
+    .line 4
+    .line 5
+    new-instance v2, Landroidx/compose/foundation/gestures/Scrollable2DNode$drag$2$1;
+
+    .line 6
+    .line 7
+    const/4 v3, 0x0
+
+    .line 8
+    invoke-direct {v2, p1, v3}, Landroidx/compose/foundation/gestures/Scrollable2DNode$drag$2$1;-><init>(Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)V
+
+    .line 9
+    .line 10
+    .line 11
+    invoke-virtual {v0, v1, v2, p2}, Landroidx/compose/foundation/gestures/ScrollingLogic2D;->scroll(Landroidx/compose/foundation/MutatePriority;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+
+    .line 12
+    .line 13
+    .line 14
+    move-result-object p1
+
+    .line 15
+    sget-object p2, Lkotlin/coroutines/intrinsics/CoroutineSingletons;->h:Lkotlin/coroutines/intrinsics/CoroutineSingletons;
+
+    .line 16
+    .line 17
+    if-ne p1, p2, :cond_0
+
+    .line 18
+    .line 19
+    return-object p1
+
+    .line 20
+    :cond_0
+    sget-object p1, Lkotlin/Unit;->a:Lkotlin/Unit;
+
+    .line 21
+    .line 22
+    return-object p1
+.end method
+
+.method public getShouldAutoInvalidate()Z
+    .locals 1
+
+    .line 1
+    iget-boolean v0, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->shouldAutoInvalidate:Z
+
+    .line 2
+    .line 3
+    return v0
+.end method
+
+.method public final synthetic getShouldClearDescendantSemantics()Z
+    .locals 1
+
+    .line 1
+    invoke-static {p0}, Landroidx/compose/ui/node/g;->a(Landroidx/compose/ui/node/SemanticsModifierNode;)Z
+
+    .line 2
+    .line 3
+    .line 4
+    move-result v0
+
+    .line 5
+    return v0
+.end method
+
+.method public final synthetic getShouldMergeDescendantSemantics()Z
+    .locals 1
+
+    .line 1
+    invoke-static {p0}, Landroidx/compose/ui/node/g;->b(Landroidx/compose/ui/node/SemanticsModifierNode;)Z
+
+    .line 2
+    .line 3
+    .line 4
+    move-result v0
+
+    .line 5
+    return v0
+.end method
+
+.method public final synthetic isImportantForBounds()Z
+    .locals 1
+
+    .line 1
+    invoke-static {p0}, Landroidx/compose/ui/node/g;->c(Landroidx/compose/ui/node/SemanticsModifierNode;)Z
+
+    .line 2
+    .line 3
+    .line 4
+    move-result v0
+
+    .line 5
+    return v0
+.end method
+
+.method public onAttach()V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Landroidx/compose/foundation/gestures/Scrollable2DNode;->updateDefaultFlingBehavior()V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method
+
+.method public onDensityChange()V
+    .locals 0
+
+    .line 1
+    invoke-virtual {p0}, Landroidx/compose/foundation/gestures/DragGestureNode;->onCancelPointerInput()V
+
+    .line 2
+    .line 3
+    .line 4
+    invoke-direct {p0}, Landroidx/compose/foundation/gestures/Scrollable2DNode;->updateDefaultFlingBehavior()V
+
+    .line 5
+    .line 6
+    .line 7
+    return-void
+.end method
+
+.method public onDragStarted-k-4lQ0M(J)V
+    .locals 0
+
+    .line 1
+    return-void
+.end method
+
+.method public onDragStopped(Landroidx/compose/foundation/gestures/DragEvent$DragStopped;)V
+    .locals 3
+
+    .line 1
+    iget-object v0, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->nestedScrollDispatcher:Landroidx/compose/ui/input/nestedscroll/NestedScrollDispatcher;
+
+    .line 2
+    .line 3
+    invoke-virtual {v0}, Landroidx/compose/ui/input/nestedscroll/NestedScrollDispatcher;->getCoroutineScope()Lkotlinx/coroutines/CoroutineScope;
+
+    .line 4
+    .line 5
+    .line 6
+    move-result-object v0
+
+    .line 7
+    new-instance v1, Landroidx/compose/foundation/gestures/Scrollable2DNode$onDragStopped$1;
+
+    .line 8
+    .line 9
+    const/4 v2, 0x0
+
+    .line 10
+    invoke-direct {v1, p0, p1, v2}, Landroidx/compose/foundation/gestures/Scrollable2DNode$onDragStopped$1;-><init>(Landroidx/compose/foundation/gestures/Scrollable2DNode;Landroidx/compose/foundation/gestures/DragEvent$DragStopped;Lkotlin/coroutines/Continuation;)V
+
+    .line 11
+    .line 12
+    .line 13
+    const/4 p1, 0x3
+
+    .line 14
+    invoke-static {v0, v2, v2, v1, p1}, Lkotlinx/coroutines/BuildersKt;->c(Lkotlinx/coroutines/CoroutineScope;Lkotlin/coroutines/CoroutineContext;Lkotlinx/coroutines/CoroutineStart;Lkotlin/jvm/functions/Function2;I)Lkotlinx/coroutines/Job;
+
+    .line 15
+    .line 16
+    .line 17
+    return-void
+.end method
+
+.method public onPointerEvent-H0pRuoY(Landroidx/compose/ui/input/pointer/PointerEvent;Landroidx/compose/ui/input/pointer/PointerEventPass;J)V
+    .locals 5
+
+    .line 1
+    invoke-virtual {p1}, Landroidx/compose/ui/input/pointer/PointerEvent;->getChanges()Ljava/util/List;
+
+    .line 2
+    .line 3
+    .line 4
+    move-result-object v0
+
+    .line 5
+    invoke-interface {v0}, Ljava/util/Collection;->size()I
+
+    .line 6
+    .line 7
+    .line 8
+    move-result v1
+
+    .line 9
+    const/4 v2, 0x0
+
+    .line 10
+    :goto_0
+    if-ge v2, v1, :cond_1
+
+    .line 11
+    .line 12
+    invoke-interface {v0, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    .line 13
+    .line 14
+    .line 15
+    move-result-object v3
+
+    .line 16
+    check-cast v3, Landroidx/compose/ui/input/pointer/PointerInputChange;
+
+    .line 17
+    .line 18
+    invoke-virtual {p0}, Landroidx/compose/foundation/gestures/DragGestureNode;->getCanDrag()Lkotlin/jvm/functions/Function1;
+
+    .line 19
+    .line 20
+    .line 21
+    move-result-object v4
+
+    .line 22
+    invoke-virtual {v3}, Landroidx/compose/ui/input/pointer/PointerInputChange;->getType-T8wyACA()I
+
+    .line 23
+    .line 24
+    .line 25
+    move-result v3
+
+    .line 26
+    invoke-static {v3}, Landroidx/compose/ui/input/pointer/PointerType;->box-impl(I)Landroidx/compose/ui/input/pointer/PointerType;
+
+    .line 27
+    .line 28
+    .line 29
+    move-result-object v3
+
+    .line 30
+    invoke-interface {v4, v3}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 31
+    .line 32
+    .line 33
+    move-result-object v3
+
+    .line 34
+    check-cast v3, Ljava/lang/Boolean;
+
+    .line 35
+    .line 36
+    invoke-virtual {v3}, Ljava/lang/Boolean;->booleanValue()Z
+
+    .line 37
+    .line 38
+    .line 39
+    move-result v3
+
+    .line 40
+    if-eqz v3, :cond_0
+
+    .line 41
+    .line 42
+    invoke-super {p0, p1, p2, p3, p4}, Landroidx/compose/foundation/gestures/DragGestureNode;->onPointerEvent-H0pRuoY(Landroidx/compose/ui/input/pointer/PointerEvent;Landroidx/compose/ui/input/pointer/PointerEventPass;J)V
+
+    .line 43
+    .line 44
+    .line 45
+    return-void
+
+    .line 46
+    :cond_0
+    add-int/lit8 v2, v2, 0x1
+
+    .line 47
+    .line 48
+    goto :goto_0
+
+    .line 49
+    :cond_1
+    return-void
+.end method
+
+.method public startDragImmediately()Z
+    .locals 1
+
+    .line 1
+    iget-object v0, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->scrollingLogic:Landroidx/compose/foundation/gestures/ScrollingLogic2D;
+
+    .line 2
+    .line 3
+    invoke-virtual {v0}, Landroidx/compose/foundation/gestures/ScrollingLogic2D;->shouldScrollImmediately()Z
+
+    .line 4
+    .line 5
+    .line 6
+    move-result v0
+
+    .line 7
+    return v0
+.end method
+
+.method public final update(Landroidx/compose/foundation/gestures/Scrollable2DState;Landroidx/compose/foundation/OverscrollEffect;ZLandroidx/compose/foundation/gestures/FlingBehavior;Landroidx/compose/foundation/interaction/MutableInteractionSource;)V
+    .locals 9
+
+    .line 1
+    invoke-virtual {p0}, Landroidx/compose/foundation/gestures/DragGestureNode;->getEnabled()Z
+
+    .line 2
+    .line 3
+    .line 4
+    move-result v4
+
+    .line 5
+    if-eq v4, p3, :cond_0
+
+    .line 6
+    .line 7
+    iget-object v4, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->nestedScrollConnection:Landroidx/compose/foundation/gestures/ScrollableNestedScrollConnection;
+
+    .line 8
+    .line 9
+    invoke-virtual {v4, p3}, Landroidx/compose/foundation/gestures/ScrollableNestedScrollConnection;->setEnabled(Z)V
+
+    .line 10
+    .line 11
+    .line 12
+    iget-object v4, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->scrollableContainerNode:Landroidx/compose/foundation/gestures/ScrollableContainerNode;
+
+    .line 13
+    .line 14
+    invoke-virtual {v4, p3}, Landroidx/compose/foundation/gestures/ScrollableContainerNode;->update(Z)V
+
+    .line 15
+    .line 16
+    .line 17
+    const/4 v4, 0x1
+
+    .line 18
+    :goto_0
+    move v8, v4
+
+    .line 19
+    goto :goto_1
+
+    .line 20
+    :cond_0
+    const/4 v4, 0x0
+
+    .line 21
+    goto :goto_0
+
+    .line 22
+    :goto_1
+    if-nez p4, :cond_1
+
+    .line 23
+    .line 24
+    iget-object v4, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->defaultFlingBehavior:Landroidx/compose/foundation/gestures/DefaultFlingBehavior;
+
+    .line 25
+    .line 26
+    goto :goto_2
+
+    .line 27
+    :cond_1
+    move-object v4, p4
+
+    .line 28
+    :goto_2
+    iget-object v5, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->scrollingLogic:Landroidx/compose/foundation/gestures/ScrollingLogic2D;
+
+    .line 29
+    .line 30
+    iget-object v6, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->nestedScrollDispatcher:Landroidx/compose/ui/input/nestedscroll/NestedScrollDispatcher;
+
+    .line 31
+    .line 32
+    invoke-virtual {v5, p1, p2, v4, v6}, Landroidx/compose/foundation/gestures/ScrollingLogic2D;->update(Landroidx/compose/foundation/gestures/Scrollable2DState;Landroidx/compose/foundation/OverscrollEffect;Landroidx/compose/foundation/gestures/FlingBehavior;Landroidx/compose/ui/input/nestedscroll/NestedScrollDispatcher;)Z
+
+    .line 33
+    .line 34
+    .line 35
+    move-result v5
+
+    .line 36
+    iput-object p2, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->overscrollEffect:Landroidx/compose/foundation/OverscrollEffect;
+
+    .line 37
+    .line 38
+    iput-object p4, p0, Landroidx/compose/foundation/gestures/Scrollable2DNode;->flingBehavior:Landroidx/compose/foundation/gestures/FlingBehavior;
+
+    .line 39
+    .line 40
+    invoke-static {}, Landroidx/compose/foundation/gestures/ScrollableKt;->getCanDragCalculation()Lkotlin/jvm/functions/Function1;
+
+    .line 41
+    .line 42
+    .line 43
+    move-result-object v1
+
+    .line 44
+    const/16 v6, 0x8
+
+    .line 45
+    .line 46
+    const/4 v7, 0x0
+
+    .line 47
+    const/4 v4, 0x0
+
+    .line 48
+    move-object v0, p0
+
+    .line 49
+    move v2, p3
+
+    .line 50
+    move-object v3, p5
+
+    .line 51
+    invoke-static/range {v0 .. v7}, Landroidx/compose/foundation/gestures/DragGestureNode;->update$default(Landroidx/compose/foundation/gestures/DragGestureNode;Lkotlin/jvm/functions/Function1;ZLandroidx/compose/foundation/interaction/MutableInteractionSource;Landroidx/compose/foundation/gestures/Orientation;ZILjava/lang/Object;)V
+
+    .line 52
+    .line 53
+    .line 54
+    if-eqz v8, :cond_2
+
+    .line 55
+    .line 56
+    invoke-direct {p0}, Landroidx/compose/foundation/gestures/Scrollable2DNode;->clearScrollSemanticsActions()V
+
+    .line 57
+    .line 58
+    .line 59
+    invoke-static {p0}, Landroidx/compose/ui/node/SemanticsModifierNodeKt;->invalidateSemantics(Landroidx/compose/ui/node/SemanticsModifierNode;)V
+
+    .line 60
+    .line 61
+    .line 62
+    :cond_2
+    return-void
+.end method

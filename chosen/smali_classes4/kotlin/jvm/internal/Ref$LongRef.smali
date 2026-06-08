@@ -1,0 +1,31 @@
+.class public final Lkotlin/jvm/internal/Ref$LongRef;
+.super Ljava/lang/Object;
+.source "r8-map-id-e6bcb650e1bd1dc05160018f3ce92c3a7234f937c72d7a0743e1df5e960f333c"
+
+# interfaces
+.implements Ljava/io/Serializable;
+
+
+# instance fields
+.field public h:J
+
+
+# virtual methods
+.method public final toString()Ljava/lang/String;
+    .locals 2
+
+    .line 1
+    iget-wide v0, p0, Lkotlin/jvm/internal/Ref$LongRef;->h:J
+
+    .line 2
+    .line 3
+    invoke-static {v0, v1}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+
+    .line 4
+    .line 5
+    .line 6
+    move-result-object v0
+
+    .line 7
+    return-object v0
+.end method

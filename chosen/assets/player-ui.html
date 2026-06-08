@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8"/>
+    <link type="text/css" rel="stylesheet" id="uicss">
+    <link type="text/css" rel="stylesheet" id="supplementaluicss">
+    <style type="text/css">
+        /**
+         * HACK: FCC: Hide FCC Subtitle settings as they do not fit into the webview space
+         */
+        .bmpui-ui-subtitlesettingsopenbutton {
+            display: none;
+        }
+
+        .bmpui-ui-fullscreentogglebutton {
+            display: none;
+        }
+        body {
+            font-size: 1.2em;
+            /**
+             * Disabling text-size-adjust inside the WebView in order to keep the text size
+             * independent from the viewport.
+             * See the description of https://developer.mozilla.org/en-US/docs/Web/CSS/text-size-adjust
+             * for more information.
+             */
+            text-size-adjust: none;
+        }
+        .bmpui-ui-uicontainer .bmpui-ui-controlbar {
+            padding-bottom: max(0.5em, env(safe-area-inset-bottom));
+        }
+        .bmpui-ui-uicontainer .bmpui-ui-titlebar {
+            padding-top: max(0.5em, env(safe-area-inset-top));
+        }
+        .bmpui-ui-uicontainer .bmpui-ui-settings-panel .bmpui-ui-closebutton {
+            top: env(safe-area-inset-top);
+            right: env(safe-area-inset-right);
+        }
+        .bmpui-ui-uicontainer .bmpui-ui-subtitle-overlay:not(.bmpui-controlbar-visible) {
+            top: max(1.0em, env(safe-area-inset-top));
+            bottom: max(1.0em, env(safe-area-inset-bottom));
+        }
+
+        /* Unify the size of the following UI elements for portrait and landscape mode:
+        - Settings panel
+        - Huge playback toggle button
+        - Huge replay button
+        - Error message overlay
+        - Buffering overlay
+        https://github.com/bitmovin/bitmovin-player-ui/blob/master/src/scss/skin-modern/_skin-smallscreen.scss#L89 */
+        .bmpui-ui-skin-smallscreen.bmpui-layout-max-width-400 .bmpui-ui-settings-panel,
+        .bmpui-ui-skin-smallscreen.bmpui-layout-max-width-400 .bmpui-ui-hugeplaybacktogglebutton,
+        .bmpui-ui-skin-smallscreen.bmpui-layout-max-width-400 .bmpui-ui-hugereplaybutton,
+        .bmpui-ui-skin-smallscreen.bmpui-layout-max-width-400 .bmpui-ui-errormessage-overlay,
+        .bmpui-ui-skin-smallscreen.bmpui-layout-max-width-400 .bmpui-ui-buffering-overlay,
+        .bmpui-ui-skin-smallscreen.bmpui-layout-max-width-400 .bmpui-ui-cast-status-overlay,
+        .bmpui-ui-skin-smallscreen.bmpui-layout-max-width-600 .bmpui-ui-settings-panel,
+        .bmpui-ui-skin-smallscreen.bmpui-layout-max-width-600 .bmpui-ui-hugeplaybacktogglebutton,
+        .bmpui-ui-skin-smallscreen.bmpui-layout-max-width-600 .bmpui-ui-hugereplaybutton,
+        .bmpui-ui-skin-smallscreen.bmpui-layout-max-width-600 .bmpui-ui-errormessage-overlay,
+        .bmpui-ui-skin-smallscreen.bmpui-layout-max-width-600 .bmpui-ui-buffering-overlay,
+        .bmpui-ui-skin-smallscreen.bmpui-layout-max-width-600 .bmpui-ui-cast-status-overlay,
+        .bmpui-ui-skin-smallscreen.bmpui-layout-max-width-800 .bmpui-ui-settings-panel,
+        .bmpui-ui-skin-smallscreen.bmpui-layout-max-width-800 .bmpui-ui-hugeplaybacktogglebutton,
+        .bmpui-ui-skin-smallscreen.bmpui-layout-max-width-800 .bmpui-ui-hugereplaybutton,
+        .bmpui-ui-skin-smallscreen.bmpui-layout-max-width-800 .bmpui-ui-errormessage-overlay,
+        .bmpui-ui-skin-smallscreen.bmpui-layout-max-width-800 .bmpui-ui-buffering-overlay,
+        .bmpui-ui-skin-smallscreen.bmpui-layout-max-width-800 .bmpui-ui-cast-status-overlay,
+        .bmpui-ui-skin-smallscreen.bmpui-layout-max-width-1200 .bmpui-ui-settings-panel,
+        .bmpui-ui-skin-smallscreen.bmpui-layout-max-width-1200 .bmpui-ui-hugeplaybacktogglebutton,
+        .bmpui-ui-skin-smallscreen.bmpui-layout-max-width-1200 .bmpui-ui-hugereplaybutton,
+        .bmpui-ui-skin-smallscreen.bmpui-layout-max-width-1200 .bmpui-ui-errormessage-overlay,
+        .bmpui-ui-skin-smallscreen.bmpui-layout-max-width-1200 .bmpui-ui-buffering-overlay,
+        .bmpui-ui-skin-smallscreen.bmpui-layout-max-width-1200 .bmpui-ui-cast-status-overlay {
+            font-size: 0.7em;
+        }
+    </style>
+</head>
+<body>
+<div id="ui-container">
+
+</div>
+<!--
+The reference is used after packaging when all JS related files were moved to the assets folder
+For details look at player.gradle#createAndExecuteJSMinifyTasks
+-->
+<script type="text/javascript" src="main-release.js"></script>
+</body>
+</html>

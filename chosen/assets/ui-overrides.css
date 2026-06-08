@@ -1,0 +1,88 @@
+.bmpui-ui-uicontainer .bmpui-ui-controlbar {
+    padding-bottom: max(1em, env(safe-area-inset-bottom)) !important;
+    padding-left:  max(1em, env(safe-area-inset-left))  !important;
+    padding-right: max(1em, env(safe-area-inset-right)) !important;
+}
+.bmpui-ui-uicontainer .bmpui-ui-titlebar {
+    padding-top:    max(1em, env(safe-area-inset-top))     !important;
+    padding-left:   max(1em, env(safe-area-inset-left))    !important;
+    padding-right:  max(1em, env(safe-area-inset-right))   !important;
+}
+/* Video scaling */
+
+/* Hidden by default */
+.custom-scale-button {
+    display: none !important;
+}
+
+/* Show ONLY in fullscreen */
+.bmpui-ui-uicontainer.bmpui-fullscreen .custom-scale-button {
+    display: inline-flex !important;
+}
+
+.bmpui-container video {
+    object-fit: contain;
+}
+
+.bmpui-container.video-fill video {
+    object-fit: cover;
+}
+
+/* Custom scale button */
+.custom-scale-button {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.custom-scale-button:hover,
+.custom-scale-button:focus,
+.custom-scale-button:active {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+.custom-scale-button .bmpui-ui-icon {
+    background-image: url("file:///android_asset/ic_aspect_ratio.svg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/*
+ * Hide Bitmovin's built-in ad skip button + status overlay on mobile (small-screen ad UI).
+ * On phone we use Google IMA (AdSourceType.Ima), which renders its own Skip / Learn-more
+ * chrome — the Bitmovin AdSkipButton (inside AdStatusOverlay) therefore stacks on top of
+ * IMA's overlay and briefly flashes when the WebView re-attaches at the end of an ad break.
+ * `buildSmallScreenUI` / `smallScreenAdsUILayout` mark this layout with the
+ * `bmpui-ui-smallscreen` class, so this rule does not affect the TV ad UI (where Bitmovin
+ * is the ad source and the skip button is required).
+ */
+.bmpui-ui-uicontainer.bmpui-ui-smallscreen .bmpui-ui-ad-status-overlay,
+.bmpui-ui-uicontainer.bmpui-ui-smallscreen .bmpui-ui-button-ad-skip {
+    display: none !important;
+}
+
+/* Reset container */
+.bmpui-ui-subtitle-label {
+  background: transparent !important;
+  width: 100% !important;
+  text-align: center !important;
+}
+
+/* Apply background ONLY to text */
+.bmpui-ui-label-text p {
+  display: inline !important;
+  background-color: rgba(0, 0, 0, 0.7) !important;
+  color: #FFFFFF !important;
+
+  padding: 4px 8px !important;
+  border-radius: 4px !important;
+
+  box-decoration-break: clone !important;
+  -webkit-box-decoration-break: clone !important;
+
+  line-height: 1.4 !important;
+}

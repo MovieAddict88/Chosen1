@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="24.0dip" android:width="24.0dip" android:viewportWidth="20.0" android:viewportHeight="20.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <group> lip-path android:pathData="M0,0h20v20h-20z" /> <path android:fillColor="#ff000000" android:pathData="M10,13.231C9.899,13.231 9.806,13.215 9.719,13.183C9.633,13.151 9.551,13.096 9.473,13.018L5.727,9.273C5.612,9.158 5.553,9.013 5.55,8.838C5.548,8.663 5.607,8.516 5.727,8.395C5.848,8.274 5.995,8.214 6.166,8.214C6.338,8.214 6.485,8.274 6.606,8.395L10,11.789L13.394,8.395C13.509,8.279 13.655,8.22 13.829,8.218C14.004,8.215 14.151,8.274 14.272,8.395C14.393,8.516 14.453,8.662 14.453,8.834C14.453,9.006 14.393,9.152 14.272,9.273L10.527,13.018C10.449,13.096 10.367,13.151 10.28,13.183C10.194,13.215 10.1,13.231 10,13.231Z" android:strokeColor="#ff000000" android:strokeWidth="0.5" />
+    </group>
+</vector>

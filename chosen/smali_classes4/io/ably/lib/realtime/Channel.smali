@@ -1,0 +1,11 @@
+.class public Lio/ably/lib/realtime/Channel;
+.super Lio/ably/lib/realtime/ChannelBase;
+.source "r8-map-id-e6bcb650e1bd1dc05160018f3ce92c3a7234f937c72d7a0743e1df5e960f333c"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lio/ably/lib/realtime/Channel$MessageListener;
+    }
+.end annotation

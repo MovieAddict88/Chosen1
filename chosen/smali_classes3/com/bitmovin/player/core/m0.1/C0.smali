@@ -1,0 +1,946 @@
+.class final Lcom/bitmovin/player/core/m0/C0;
+.super Ljava/lang/Object;
+.source "r8-map-id-e6bcb650e1bd1dc05160018f3ce92c3a7234f937c72d7a0743e1df5e960f333c"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/bitmovin/player/core/m0/C0$a;,
+        Lcom/bitmovin/player/core/m0/C0$b;
+    }
+.end annotation
+
+.annotation runtime Lkotlinx/serialization/Serializable;
+.end annotation
+
+
+# static fields
+.field public static final Companion:Lcom/bitmovin/player/core/m0/C0$b;
+
+.field private static final i:[Lkotlin/Lazy;
+
+
+# instance fields
+.field private final a:Ljava/lang/String;
+
+.field private final b:Ljava/lang/String;
+
+.field private final c:D
+
+.field private final d:Ljava/lang/Double;
+
+.field private final e:Ljava/lang/Double;
+
+.field private final f:Z
+
+.field private final g:Ljava/util/Map;
+
+.field private final h:Ljava/lang/String;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 4
+
+    .line 1
+    new-instance v0, Lcom/bitmovin/player/core/m0/C0$b;
+
+    .line 2
+    .line 3
+    const/4 v1, 0x0
+
+    .line 4
+    invoke-direct {v0, v1}, Lcom/bitmovin/player/core/m0/C0$b;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    .line 5
+    .line 6
+    .line 7
+    sput-object v0, Lcom/bitmovin/player/core/m0/C0;->Companion:Lcom/bitmovin/player/core/m0/C0$b;
+
+    .line 8
+    .line 9
+    sget-object v0, Lkotlin/LazyThreadSafetyMode;->h:Lkotlin/LazyThreadSafetyMode;
+
+    .line 10
+    .line 11
+    new-instance v2, Lcom/bitmovin/player/core/m0/a4;
+
+    .line 12
+    .line 13
+    const/4 v3, 0x0
+
+    .line 14
+    invoke-direct {v2, v3}, Lcom/bitmovin/player/core/m0/a4;-><init>(I)V
+
+    .line 15
+    .line 16
+    .line 17
+    invoke-static {v0, v2}, Lkotlin/LazyKt;->a(Lkotlin/LazyThreadSafetyMode;Lkotlin/jvm/functions/Function0;)Lkotlin/Lazy;
+
+    .line 18
+    .line 19
+    .line 20
+    move-result-object v0
+
+    .line 21
+    const/16 v2, 0x8
+
+    .line 22
+    .line 23
+    new-array v2, v2, [Lkotlin/Lazy;
+
+    .line 24
+    .line 25
+    aput-object v1, v2, v3
+
+    .line 26
+    .line 27
+    const/4 v3, 0x1
+
+    .line 28
+    aput-object v1, v2, v3
+
+    .line 29
+    .line 30
+    const/4 v3, 0x2
+
+    .line 31
+    aput-object v1, v2, v3
+
+    .line 32
+    .line 33
+    const/4 v3, 0x3
+
+    .line 34
+    aput-object v1, v2, v3
+
+    .line 35
+    .line 36
+    const/4 v3, 0x4
+
+    .line 37
+    aput-object v1, v2, v3
+
+    .line 38
+    .line 39
+    const/4 v3, 0x5
+
+    .line 40
+    aput-object v1, v2, v3
+
+    .line 41
+    .line 42
+    const/4 v3, 0x6
+
+    .line 43
+    aput-object v0, v2, v3
+
+    .line 44
+    .line 45
+    const/4 v0, 0x7
+
+    .line 46
+    aput-object v1, v2, v0
+
+    .line 47
+    .line 48
+    sput-object v2, Lcom/bitmovin/player/core/m0/C0;->i:[Lkotlin/Lazy;
+
+    .line 49
+    .line 50
+    return-void
+.end method
+
+.method public synthetic constructor <init>(ILjava/lang/String;Ljava/lang/String;DLjava/lang/Double;Ljava/lang/Double;ZLjava/util/Map;Ljava/lang/String;Lkotlinx/serialization/internal/SerializationConstructorMarker;)V
+    .locals 1
+
+    and-int/lit16 p11, p1, 0xff
+
+    const/16 v0, 0xff
+
+    if-ne v0, p11, :cond_0
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p2, p0, Lcom/bitmovin/player/core/m0/C0;->a:Ljava/lang/String;
+
+    iput-object p3, p0, Lcom/bitmovin/player/core/m0/C0;->b:Ljava/lang/String;
+
+    iput-wide p4, p0, Lcom/bitmovin/player/core/m0/C0;->c:D
+
+    iput-object p6, p0, Lcom/bitmovin/player/core/m0/C0;->d:Ljava/lang/Double;
+
+    iput-object p7, p0, Lcom/bitmovin/player/core/m0/C0;->e:Ljava/lang/Double;
+
+    iput-boolean p8, p0, Lcom/bitmovin/player/core/m0/C0;->f:Z
+
+    iput-object p9, p0, Lcom/bitmovin/player/core/m0/C0;->g:Ljava/util/Map;
+
+    iput-object p10, p0, Lcom/bitmovin/player/core/m0/C0;->h:Ljava/lang/String;
+
+    return-void
+
+    :cond_0
+    sget-object p2, Lcom/bitmovin/player/core/m0/C0$a;->a:Lcom/bitmovin/player/core/m0/C0$a;
+
+    invoke-virtual {p2}, Lcom/bitmovin/player/core/m0/C0$a;->getDescriptor()Lkotlinx/serialization/descriptors/SerialDescriptor;
+
+    move-result-object p2
+
+    invoke-static {p1, v0, p2}, Lkotlinx/serialization/internal/PluginExceptionsKt;->b(IILkotlinx/serialization/descriptors/SerialDescriptor;)V
+
+    const/4 p1, 0x0
+
+    throw p1
+.end method
+
+.method public constructor <init>(Ljava/lang/String;Ljava/lang/String;DLjava/lang/Double;Ljava/lang/Double;ZLjava/util/Map;Ljava/lang/String;)V
+    .locals 1
+
+    const-string v0, "id"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->f(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string v0, "clientAttributes"
+
+    invoke-static {p8, v0}, Lkotlin/jvm/internal/Intrinsics;->f(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string v0, "type"
+
+    invoke-static {p9, v0}, Lkotlin/jvm/internal/Intrinsics;->f(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 2
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 3
+    iput-object p1, p0, Lcom/bitmovin/player/core/m0/C0;->a:Ljava/lang/String;
+
+    .line 4
+    iput-object p2, p0, Lcom/bitmovin/player/core/m0/C0;->b:Ljava/lang/String;
+
+    .line 5
+    iput-wide p3, p0, Lcom/bitmovin/player/core/m0/C0;->c:D
+
+    .line 6
+    iput-object p5, p0, Lcom/bitmovin/player/core/m0/C0;->d:Ljava/lang/Double;
+
+    .line 7
+    iput-object p6, p0, Lcom/bitmovin/player/core/m0/C0;->e:Ljava/lang/Double;
+
+    .line 8
+    iput-boolean p7, p0, Lcom/bitmovin/player/core/m0/C0;->f:Z
+
+    .line 9
+    iput-object p8, p0, Lcom/bitmovin/player/core/m0/C0;->g:Ljava/util/Map;
+
+    .line 10
+    iput-object p9, p0, Lcom/bitmovin/player/core/m0/C0;->h:Ljava/lang/String;
+
+    return-void
+.end method
+
+.method private static final synthetic a()Lkotlinx/serialization/KSerializer;
+    .locals 2
+
+    .line 1
+    new-instance v0, Lkotlinx/serialization/internal/LinkedHashMapSerializer;
+
+    sget-object v1, Lkotlinx/serialization/internal/StringSerializer;->a:Lkotlinx/serialization/internal/StringSerializer;
+
+    invoke-direct {v0, v1, v1}, Lkotlinx/serialization/internal/LinkedHashMapSerializer;-><init>(Lkotlinx/serialization/KSerializer;Lkotlinx/serialization/KSerializer;)V
+
+    return-object v0
+.end method
+
+.method public static final synthetic a(Lcom/bitmovin/player/core/m0/C0;Lkotlinx/serialization/encoding/CompositeEncoder;Lkotlinx/serialization/descriptors/SerialDescriptor;)V
+    .locals 4
+
+    .line 2
+    sget-object v0, Lcom/bitmovin/player/core/m0/C0;->i:[Lkotlin/Lazy;
+
+    iget-object v1, p0, Lcom/bitmovin/player/core/m0/C0;->a:Ljava/lang/String;
+
+    const/4 v2, 0x0
+
+    invoke-interface {p1, p2, v2, v1}, Lkotlinx/serialization/encoding/CompositeEncoder;->z(Lkotlinx/serialization/descriptors/SerialDescriptor;ILjava/lang/String;)V
+
+    sget-object v1, Lkotlinx/serialization/internal/StringSerializer;->a:Lkotlinx/serialization/internal/StringSerializer;
+
+    iget-object v2, p0, Lcom/bitmovin/player/core/m0/C0;->b:Ljava/lang/String;
+
+    const/4 v3, 0x1
+
+    invoke-interface {p1, p2, v3, v1, v2}, Lkotlinx/serialization/encoding/CompositeEncoder;->i(Lkotlinx/serialization/descriptors/SerialDescriptor;ILkotlinx/serialization/SerializationStrategy;Ljava/lang/Object;)V
+
+    iget-wide v1, p0, Lcom/bitmovin/player/core/m0/C0;->c:D
+
+    const/4 v3, 0x2
+
+    invoke-interface {p1, p2, v3, v1, v2}, Lkotlinx/serialization/encoding/CompositeEncoder;->D(Lkotlinx/serialization/descriptors/SerialDescriptor;ID)V
+
+    sget-object v1, Lkotlinx/serialization/internal/DoubleSerializer;->a:Lkotlinx/serialization/internal/DoubleSerializer;
+
+    iget-object v2, p0, Lcom/bitmovin/player/core/m0/C0;->d:Ljava/lang/Double;
+
+    const/4 v3, 0x3
+
+    invoke-interface {p1, p2, v3, v1, v2}, Lkotlinx/serialization/encoding/CompositeEncoder;->i(Lkotlinx/serialization/descriptors/SerialDescriptor;ILkotlinx/serialization/SerializationStrategy;Ljava/lang/Object;)V
+
+    iget-object v2, p0, Lcom/bitmovin/player/core/m0/C0;->e:Ljava/lang/Double;
+
+    const/4 v3, 0x4
+
+    invoke-interface {p1, p2, v3, v1, v2}, Lkotlinx/serialization/encoding/CompositeEncoder;->i(Lkotlinx/serialization/descriptors/SerialDescriptor;ILkotlinx/serialization/SerializationStrategy;Ljava/lang/Object;)V
+
+    iget-boolean v1, p0, Lcom/bitmovin/player/core/m0/C0;->f:Z
+
+    const/4 v2, 0x5
+
+    invoke-interface {p1, p2, v2, v1}, Lkotlinx/serialization/encoding/CompositeEncoder;->y(Lkotlinx/serialization/descriptors/SerialDescriptor;IZ)V
+
+    const/4 v1, 0x6
+
+    aget-object v0, v0, v1
+
+    invoke-interface {v0}, Lkotlin/Lazy;->getValue()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lkotlinx/serialization/SerializationStrategy;
+
+    iget-object v2, p0, Lcom/bitmovin/player/core/m0/C0;->g:Ljava/util/Map;
+
+    invoke-interface {p1, p2, v1, v0, v2}, Lkotlinx/serialization/encoding/CompositeEncoder;->C(Lkotlinx/serialization/descriptors/SerialDescriptor;ILkotlinx/serialization/SerializationStrategy;Ljava/lang/Object;)V
+
+    iget-object p0, p0, Lcom/bitmovin/player/core/m0/C0;->h:Ljava/lang/String;
+
+    const/4 v0, 0x7
+
+    invoke-interface {p1, p2, v0, p0}, Lkotlinx/serialization/encoding/CompositeEncoder;->z(Lkotlinx/serialization/descriptors/SerialDescriptor;ILjava/lang/String;)V
+
+    return-void
+.end method
+
+.method public static final synthetic b()[Lkotlin/Lazy;
+    .locals 1
+
+    .line 1
+    sget-object v0, Lcom/bitmovin/player/core/m0/C0;->i:[Lkotlin/Lazy;
+
+    .line 2
+    .line 3
+    return-object v0
+.end method
+
+.method public static synthetic c()Lkotlinx/serialization/KSerializer;
+    .locals 1
+
+    .line 1
+    invoke-static {}, Lcom/bitmovin/player/core/m0/C0;->a()Lkotlinx/serialization/KSerializer;
+
+    .line 2
+    .line 3
+    .line 4
+    move-result-object v0
+
+    .line 5
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public equals(Ljava/lang/Object;)Z
+    .locals 7
+
+    .line 1
+    const/4 v0, 0x1
+
+    .line 2
+    if-ne p0, p1, :cond_0
+
+    .line 3
+    .line 4
+    return v0
+
+    .line 5
+    :cond_0
+    instance-of v1, p1, Lcom/bitmovin/player/core/m0/C0;
+
+    .line 6
+    .line 7
+    const/4 v2, 0x0
+
+    .line 8
+    if-nez v1, :cond_1
+
+    .line 9
+    .line 10
+    return v2
+
+    .line 11
+    :cond_1
+    check-cast p1, Lcom/bitmovin/player/core/m0/C0;
+
+    .line 12
+    .line 13
+    iget-object v1, p0, Lcom/bitmovin/player/core/m0/C0;->a:Ljava/lang/String;
+
+    .line 14
+    .line 15
+    iget-object v3, p1, Lcom/bitmovin/player/core/m0/C0;->a:Ljava/lang/String;
+
+    .line 16
+    .line 17
+    invoke-static {v1, v3}, Lkotlin/jvm/internal/Intrinsics;->b(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 18
+    .line 19
+    .line 20
+    move-result v1
+
+    .line 21
+    if-nez v1, :cond_2
+
+    .line 22
+    .line 23
+    return v2
+
+    .line 24
+    :cond_2
+    iget-object v1, p0, Lcom/bitmovin/player/core/m0/C0;->b:Ljava/lang/String;
+
+    .line 25
+    .line 26
+    iget-object v3, p1, Lcom/bitmovin/player/core/m0/C0;->b:Ljava/lang/String;
+
+    .line 27
+    .line 28
+    invoke-static {v1, v3}, Lkotlin/jvm/internal/Intrinsics;->b(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 29
+    .line 30
+    .line 31
+    move-result v1
+
+    .line 32
+    if-nez v1, :cond_3
+
+    .line 33
+    .line 34
+    return v2
+
+    .line 35
+    :cond_3
+    iget-wide v3, p0, Lcom/bitmovin/player/core/m0/C0;->c:D
+
+    .line 36
+    .line 37
+    iget-wide v5, p1, Lcom/bitmovin/player/core/m0/C0;->c:D
+
+    .line 38
+    .line 39
+    invoke-static {v3, v4, v5, v6}, Ljava/lang/Double;->compare(DD)I
+
+    .line 40
+    .line 41
+    .line 42
+    move-result v1
+
+    .line 43
+    if-eqz v1, :cond_4
+
+    .line 44
+    .line 45
+    return v2
+
+    .line 46
+    :cond_4
+    iget-object v1, p0, Lcom/bitmovin/player/core/m0/C0;->d:Ljava/lang/Double;
+
+    .line 47
+    .line 48
+    iget-object v3, p1, Lcom/bitmovin/player/core/m0/C0;->d:Ljava/lang/Double;
+
+    .line 49
+    .line 50
+    invoke-static {v1, v3}, Lkotlin/jvm/internal/Intrinsics;->b(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 51
+    .line 52
+    .line 53
+    move-result v1
+
+    .line 54
+    if-nez v1, :cond_5
+
+    .line 55
+    .line 56
+    return v2
+
+    .line 57
+    :cond_5
+    iget-object v1, p0, Lcom/bitmovin/player/core/m0/C0;->e:Ljava/lang/Double;
+
+    .line 58
+    .line 59
+    iget-object v3, p1, Lcom/bitmovin/player/core/m0/C0;->e:Ljava/lang/Double;
+
+    .line 60
+    .line 61
+    invoke-static {v1, v3}, Lkotlin/jvm/internal/Intrinsics;->b(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 62
+    .line 63
+    .line 64
+    move-result v1
+
+    .line 65
+    if-nez v1, :cond_6
+
+    .line 66
+    .line 67
+    return v2
+
+    .line 68
+    :cond_6
+    iget-boolean v1, p0, Lcom/bitmovin/player/core/m0/C0;->f:Z
+
+    .line 69
+    .line 70
+    iget-boolean v3, p1, Lcom/bitmovin/player/core/m0/C0;->f:Z
+
+    .line 71
+    .line 72
+    if-eq v1, v3, :cond_7
+
+    .line 73
+    .line 74
+    return v2
+
+    .line 75
+    :cond_7
+    iget-object v1, p0, Lcom/bitmovin/player/core/m0/C0;->g:Ljava/util/Map;
+
+    .line 76
+    .line 77
+    iget-object v3, p1, Lcom/bitmovin/player/core/m0/C0;->g:Ljava/util/Map;
+
+    .line 78
+    .line 79
+    invoke-static {v1, v3}, Lkotlin/jvm/internal/Intrinsics;->b(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 80
+    .line 81
+    .line 82
+    move-result v1
+
+    .line 83
+    if-nez v1, :cond_8
+
+    .line 84
+    .line 85
+    return v2
+
+    .line 86
+    :cond_8
+    iget-object v1, p0, Lcom/bitmovin/player/core/m0/C0;->h:Ljava/lang/String;
+
+    .line 87
+    .line 88
+    iget-object p1, p1, Lcom/bitmovin/player/core/m0/C0;->h:Ljava/lang/String;
+
+    .line 89
+    .line 90
+    invoke-static {v1, p1}, Lkotlin/jvm/internal/Intrinsics;->b(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 91
+    .line 92
+    .line 93
+    move-result p1
+
+    .line 94
+    if-nez p1, :cond_9
+
+    .line 95
+    .line 96
+    return v2
+
+    .line 97
+    :cond_9
+    return v0
+.end method
+
+.method public hashCode()I
+    .locals 7
+
+    .line 1
+    iget-object v0, p0, Lcom/bitmovin/player/core/m0/C0;->a:Ljava/lang/String;
+
+    .line 2
+    .line 3
+    invoke-virtual {v0}, Ljava/lang/String;->hashCode()I
+
+    .line 4
+    .line 5
+    .line 6
+    move-result v0
+
+    .line 7
+    mul-int/lit8 v0, v0, 0x1f
+
+    .line 8
+    .line 9
+    iget-object v1, p0, Lcom/bitmovin/player/core/m0/C0;->b:Ljava/lang/String;
+
+    .line 10
+    .line 11
+    const/4 v2, 0x0
+
+    .line 12
+    if-nez v1, :cond_0
+
+    .line 13
+    .line 14
+    move v1, v2
+
+    .line 15
+    goto :goto_0
+
+    .line 16
+    :cond_0
+    invoke-virtual {v1}, Ljava/lang/String;->hashCode()I
+
+    .line 17
+    .line 18
+    .line 19
+    move-result v1
+
+    .line 20
+    :goto_0
+    add-int/2addr v0, v1
+
+    .line 21
+    mul-int/lit8 v0, v0, 0x1f
+
+    .line 22
+    .line 23
+    iget-wide v3, p0, Lcom/bitmovin/player/core/m0/C0;->c:D
+
+    .line 24
+    .line 25
+    invoke-static {v3, v4}, Ljava/lang/Double;->doubleToLongBits(D)J
+
+    .line 26
+    .line 27
+    .line 28
+    move-result-wide v3
+
+    .line 29
+    const/16 v1, 0x20
+
+    .line 30
+    .line 31
+    ushr-long v5, v3, v1
+
+    .line 32
+    .line 33
+    xor-long/2addr v3, v5
+
+    .line 34
+    long-to-int v1, v3
+
+    .line 35
+    add-int/2addr v0, v1
+
+    .line 36
+    mul-int/lit8 v0, v0, 0x1f
+
+    .line 37
+    .line 38
+    iget-object v1, p0, Lcom/bitmovin/player/core/m0/C0;->d:Ljava/lang/Double;
+
+    .line 39
+    .line 40
+    if-nez v1, :cond_1
+
+    .line 41
+    .line 42
+    move v1, v2
+
+    .line 43
+    goto :goto_1
+
+    .line 44
+    :cond_1
+    invoke-virtual {v1}, Ljava/lang/Object;->hashCode()I
+
+    .line 45
+    .line 46
+    .line 47
+    move-result v1
+
+    .line 48
+    :goto_1
+    add-int/2addr v0, v1
+
+    .line 49
+    mul-int/lit8 v0, v0, 0x1f
+
+    .line 50
+    .line 51
+    iget-object v1, p0, Lcom/bitmovin/player/core/m0/C0;->e:Ljava/lang/Double;
+
+    .line 52
+    .line 53
+    if-nez v1, :cond_2
+
+    .line 54
+    .line 55
+    goto :goto_2
+
+    .line 56
+    :cond_2
+    invoke-virtual {v1}, Ljava/lang/Object;->hashCode()I
+
+    .line 57
+    .line 58
+    .line 59
+    move-result v2
+
+    .line 60
+    :goto_2
+    add-int/2addr v0, v2
+
+    .line 61
+    mul-int/lit8 v0, v0, 0x1f
+
+    .line 62
+    .line 63
+    iget-boolean v1, p0, Lcom/bitmovin/player/core/m0/C0;->f:Z
+
+    .line 64
+    .line 65
+    if-eqz v1, :cond_3
+
+    .line 66
+    .line 67
+    const/16 v1, 0x4cf
+
+    .line 68
+    .line 69
+    goto :goto_3
+
+    .line 70
+    :cond_3
+    const/16 v1, 0x4d5
+
+    .line 71
+    .line 72
+    :goto_3
+    add-int/2addr v0, v1
+
+    .line 73
+    mul-int/lit8 v0, v0, 0x1f
+
+    .line 74
+    .line 75
+    iget-object v1, p0, Lcom/bitmovin/player/core/m0/C0;->g:Ljava/util/Map;
+
+    .line 76
+    .line 77
+    invoke-virtual {v1}, Ljava/lang/Object;->hashCode()I
+
+    .line 78
+    .line 79
+    .line 80
+    move-result v1
+
+    .line 81
+    add-int/2addr v1, v0
+
+    .line 82
+    mul-int/lit8 v1, v1, 0x1f
+
+    .line 83
+    .line 84
+    iget-object v0, p0, Lcom/bitmovin/player/core/m0/C0;->h:Ljava/lang/String;
+
+    .line 85
+    .line 86
+    invoke-virtual {v0}, Ljava/lang/String;->hashCode()I
+
+    .line 87
+    .line 88
+    .line 89
+    move-result v0
+
+    .line 90
+    add-int/2addr v0, v1
+
+    .line 91
+    return v0
+.end method
+
+.method public toString()Ljava/lang/String;
+    .locals 3
+
+    .line 1
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    .line 2
+    .line 3
+    const-string v1, "DateRangeMetadataSurrogate(id="
+
+    .line 4
+    .line 5
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    .line 6
+    .line 7
+    .line 8
+    iget-object v1, p0, Lcom/bitmovin/player/core/m0/C0;->a:Ljava/lang/String;
+
+    .line 9
+    .line 10
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 11
+    .line 12
+    .line 13
+    const-string v1, ", classLabel="
+
+    .line 14
+    .line 15
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 16
+    .line 17
+    .line 18
+    iget-object v1, p0, Lcom/bitmovin/player/core/m0/C0;->b:Ljava/lang/String;
+
+    .line 19
+    .line 20
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 21
+    .line 22
+    .line 23
+    const-string v1, ", startDate="
+
+    .line 24
+    .line 25
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 26
+    .line 27
+    .line 28
+    iget-wide v1, p0, Lcom/bitmovin/player/core/m0/C0;->c:D
+
+    .line 29
+    .line 30
+    invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(D)Ljava/lang/StringBuilder;
+
+    .line 31
+    .line 32
+    .line 33
+    const-string v1, ", duration="
+
+    .line 34
+    .line 35
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 36
+    .line 37
+    .line 38
+    iget-object v1, p0, Lcom/bitmovin/player/core/m0/C0;->d:Ljava/lang/Double;
+
+    .line 39
+    .line 40
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    .line 41
+    .line 42
+    .line 43
+    const-string v1, ", plannedDuration="
+
+    .line 44
+    .line 45
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 46
+    .line 47
+    .line 48
+    iget-object v1, p0, Lcom/bitmovin/player/core/m0/C0;->e:Ljava/lang/Double;
+
+    .line 49
+    .line 50
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    .line 51
+    .line 52
+    .line 53
+    const-string v1, ", endOnNext="
+
+    .line 54
+    .line 55
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 56
+    .line 57
+    .line 58
+    iget-boolean v1, p0, Lcom/bitmovin/player/core/m0/C0;->f:Z
+
+    .line 59
+    .line 60
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    .line 61
+    .line 62
+    .line 63
+    const-string v1, ", clientAttributes="
+
+    .line 64
+    .line 65
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 66
+    .line 67
+    .line 68
+    iget-object v1, p0, Lcom/bitmovin/player/core/m0/C0;->g:Ljava/util/Map;
+
+    .line 69
+    .line 70
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    .line 71
+    .line 72
+    .line 73
+    const-string v1, ", type="
+
+    .line 74
+    .line 75
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 76
+    .line 77
+    .line 78
+    iget-object v1, p0, Lcom/bitmovin/player/core/m0/C0;->h:Ljava/lang/String;
+
+    .line 79
+    .line 80
+    const/16 v2, 0x29
+
+    .line 81
+    .line 82
+    invoke-static {v0, v1, v2}, La;->q(Ljava/lang/StringBuilder;Ljava/lang/String;C)Ljava/lang/String;
+
+    .line 83
+    .line 84
+    .line 85
+    move-result-object v0
+
+    .line 86
+    return-object v0
+.end method

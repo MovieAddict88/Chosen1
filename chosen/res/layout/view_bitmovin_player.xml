@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.bitmovin.media3.ui.AspectRatioFrameLayout android:layout_gravity="center" android:id="@id/bmp_content_frame" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <View android:id="@id/bmp_shutter" android:background="@android:color/black" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    </com.bitmovin.media3.ui.AspectRatioFrameLayout>
+    <ImageView android:id="@id/poster_image" android:background="@android:color/black" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <FrameLayout android:id="@id/ad_container" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+</merge>
